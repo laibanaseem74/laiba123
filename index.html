@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laiba Naseem | Frontend Web Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- This tiny inline script runs BEFORE the page paints, so the saved
+       theme applies instantly with no flash of the wrong theme. -->
+  <script>
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Scroll progress bar - fixed at the very top, width driven by JS as user scrolls -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Custom cursor: a small dot that tracks instantly + a larger ring that trails smoothly.
+       Hidden automatically on touch devices via CSS/JS (see script.js). -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="header" id="site-header">
+    <nav class="navbar">
+      <a href="#home" class="logo">Laiba<span>.</span></a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Theme toggle button -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-sun icon-sun"></i>
+          <i class="fa-solid fa-moon icon-moon"></i>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <canvas id="particles"></canvas>
+    <div class="hero-glow"></div>
+
+    <div class="hero-content">
+      <p class="hero-greeting" data-aos="fade-down">Hello, I'm</p>
+      <h1 class="hero-name" data-aos="fade-up" data-aos-delay="100">Laiba Naseem</h1>
+
+      <h2 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+        <span id="typed-text"></span><span class="cursor">|</span>
+      </h2>
+
+      <p class="hero-text" data-aos="fade-up" data-aos-delay="300">
+        I build clean, responsive, and user-friendly web interfaces.
+        Currently seeking internship / Ausbildung opportunities in Germany.
+      </p>
+
+      <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-indicator" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="section" id="about">
+    <p class="eyebrow" data-aos="fade-up">Get To Know Me</p>
+    <h2 class="section-title" data-aos="fade-up">About Me</h2>
+
+    <div class="about-card glass" data-aos="fade-up" data-aos-delay="100">
+      <div class="about-image">
+        <div class="image-placeholder"><i class="fa-solid fa-user"></i></div>
+      </div>
+
+      <div class="about-text">
+        <p>
+          I'm a dedicated and detail-oriented Frontend Web Developer with hands-on
+          experience building responsive, user-friendly interfaces. I completed a
+          Frontend Web Development internship at Ezitech Software House, where I
+          worked on semantic HTML5, modern CSS3 layouts (Flexbox & Grid), and
+          interactive features using JavaScript (ES6+).
+        </p>
+        <p>
+          I'm passionate about clean code and structured workflows, and I'm currently
+          looking for an internship or Ausbildung opportunity in Germany where I can
+          grow as a developer in a professional team.
+        </p>
+
+        <div class="about-icons">
+          <span title="HTML5"><i class="fa-brands fa-html5"></i></span>
+          <span title="CSS3"><i class="fa-brands fa-css3-alt"></i></span>
+          <span title="JavaScript"><i class="fa-brands fa-js"></i></span>
+          <span title="Git"><i class="fa-brands fa-git-alt"></i></span>
+          <span title="GitHub"><i class="fa-brands fa-github"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats counters -->
+    <div class="stats-grid" data-aos="fade-up" data-aos-delay="200">
+      <div class="stat-card glass">
+        <h3><span class="counter" data-target="3">0</span>+</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat-card glass">
+        <h3><span class="counter" data-target="6">0</span></h3>
+        <p>Technologies Learned</p>
+      </div>
+      <div class="stat-card glass">
+        <h3><span class="counter" data-target="1">0</span></h3>
+        <p>Internship Completed</p>
+      </div>
+      <div class="stat-card glass">
+        <h3>B2</h3>
+        <p>German Language Level</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section class="section section-alt" id="skills">
+    <p class="eyebrow" data-aos="fade-up">What I Work With</p>
+    <h2 class="section-title" data-aos="fade-up">My Skills</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="0">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="90"></circle>
+          </svg>
+          <i class="fa-brands fa-html5 circle-icon"></i>
+        </div>
+        <h3>HTML5</h3>
+        <span class="skill-percent">0%</span>
+      </div>
+
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="85"></circle>
+          </svg>
+          <i class="fa-brands fa-css3-alt circle-icon"></i>
+        </div>
+        <h3>CSS3</h3>
+        <span class="skill-percent">0%</span>
+      </div>
+
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="60"></circle>
+          </svg>
+          <i class="fa-brands fa-js circle-icon"></i>
+        </div>
+        <h3>JavaScript</h3>
+        <span class="skill-percent">0%</span>
+      </div>
+
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="300">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="75"></circle>
+          </svg>
+          <i class="fa-solid fa-wind circle-icon"></i>
+        </div>
+        <h3>Tailwind CSS</h3>
+        <span class="skill-percent">0%</span>
+      </div>
+
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="80"></circle>
+          </svg>
+          <i class="fa-brands fa-git-alt circle-icon"></i>
+        </div>
+        <h3>Git</h3>
+        <span class="skill-percent">0%</span>
+      </div>
+
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="500">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="80"></circle>
+          </svg>
+          <i class="fa-brands fa-github circle-icon"></i>
+        </div>
+        <h3>GitHub</h3>
+        <span class="skill-percent">0%</span>
+      </div>
+
+      <!-- These three are genuinely still learning-stage skills, marked honestly
+           with a lower percentage + "Learning" tag instead of claiming full proficiency. -->
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="600">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="35"></circle>
+          </svg>
+          <i class="fa-brands fa-react circle-icon"></i>
+        </div>
+        <h3>React</h3>
+        <span class="skill-percent">0%</span>
+        <span class="learning-tag">Learning</span>
+      </div>
+
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="700">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="30"></circle>
+          </svg>
+          <i class="fa-brands fa-node-js circle-icon"></i>
+        </div>
+        <h3>Node.js</h3>
+        <span class="skill-percent">0%</span>
+        <span class="learning-tag">Learning</span>
+      </div>
+
+      <div class="skill-card" data-aos="zoom-in" data-aos-delay="800">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="circle-fill" cx="60" cy="60" r="52" data-percent="25"></circle>
+          </svg>
+          <i class="fa-solid fa-leaf circle-icon"></i>
+        </div>
+        <h3>MongoDB</h3>
+        <span class="skill-percent">0%</span>
+        <span class="learning-tag">Learning</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section class="section" id="projects">
+    <p class="eyebrow" data-aos="fade-up">My Recent Work</p>
+    <h2 class="section-title" data-aos="fade-up">Projects</h2>
+
+    <div class="projects-grid">
+      <div class="project-card glass" data-aos="fade-up" data-aos-delay="0"
+           data-title="Project Name"
+           data-description="A detailed description of this project goes here: the problem it solves, your role, and what you learned building it."
+           data-tags="HTML, CSS, JavaScript"
+           data-live="#" data-code="#">
+        <div class="project-image">
+          <i class="fa-solid fa-image"></i>
+          <div class="project-overlay">
+            <button class="btn btn-primary btn-sm project-view-btn">View Project</button>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Project Name</h3>
+          <p>Short description of what this project does and the problem it solves.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          <div class="project-links"><a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div>
+        </div>
+      </div>
+
+      <div class="project-card glass" data-aos="fade-up" data-aos-delay="150"
+           data-title="Project Name"
+           data-description="A detailed description of this project goes here: the problem it solves, your role, and what you learned building it."
+           data-tags="HTML, Tailwind CSS"
+           data-live="#" data-code="#">
+        <div class="project-image">
+          <i class="fa-solid fa-image"></i>
+          <div class="project-overlay">
+            <button class="btn btn-primary btn-sm project-view-btn">View Project</button>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Project Name</h3>
+          <p>Short description of what this project does and the problem it solves.</p>
+          <div class="project-tags"><span>HTML</span><span>Tailwind</span></div>
+          <div class="project-links"><a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div>
+        </div>
+      </div>
+
+      <div class="project-card glass" data-aos="fade-up" data-aos-delay="300"
+           data-title="Project Name"
+           data-description="A detailed description of this project goes here: the problem it solves, your role, and what you learned building it."
+           data-tags="HTML, CSS, JavaScript"
+           data-live="#" data-code="#">
+        <div class="project-image">
+          <i class="fa-solid fa-image"></i>
+          <div class="project-overlay">
+            <button class="btn btn-primary btn-sm project-view-btn">View Project</button>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Project Name</h3>
+          <p>Short description of what this project does and the problem it solves.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          <div class="project-links"><a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT DETAIL MODAL ===== -->
+  <!-- Hidden by default; JS fills in the content and toggles the "open" class -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-box glass">
+      <button class="modal-close" id="modal-close" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-image"><i class="fa-solid fa-image"></i></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-description" id="modal-description"></p>
+      <div class="project-tags" id="modal-tags"></div>
+      <div class="modal-links">
+        <a href="#" target="_blank" class="btn btn-primary btn-sm" id="modal-live">Live Demo</a>
+        <a href="#" target="_blank" class="btn btn-outline btn-sm" id="modal-code">View Code</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section section-alt" id="contact">
+    <p class="eyebrow" data-aos="fade-up">Get In Touch</p>
+    <h2 class="section-title" data-aos="fade-up">Contact Me</h2>
+
+    <div class="contact-wrapper" data-aos="fade-up" data-aos-delay="100">
+      <form class="contact-form glass" id="contact-form">
+        <div class="form-group">
+          <input type="text" id="name" name="name" required placeholder=" " />
+          <label for="name">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" name="email" required placeholder=" " />
+          <label for="email">Your Email</label>
+        </div>
+        <div class="form-group">
+          <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
+          <label for="message">Your Message</label>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+        <p class="form-note" id="form-note"></p>
+      </form>
+
+      <div class="contact-side">
+        <p>I'm currently open to internship and Ausbildung opportunities in Germany. Feel free to reach out!</p>
+        <a href="mailto:laibanaseem47@gmail.com" class="contact-email">
+          <i class="fa-solid fa-envelope"></i> laibanaseem47@gmail.com
+        </a>
+        <div class="social-icons">
+          <a href="#" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" target="_blank" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Laiba Naseem. Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
